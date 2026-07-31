@@ -41,13 +41,11 @@
 | Index controls | Both launch pages are index/follow and included in `sitemap.xml` | Pass |
 | Structured data | Visible claims are represented by WebApplication, FAQPage, and BreadcrumbList JSON-LD | Pass |
 | Mobile layout | Browser verified at a 390 × 844 CSS-pixel viewport: no horizontal overflow; game width 374px | Pass |
-| Production HTTP status and redirects | Requires deployment and domain connection | Pending |
+| Production HTTP status and redirects | Canonical pages return 200; HTTP and `www` permanently redirect to HTTPS apex; repository-only and missing paths return 404 | Pass |
 
 ## Open items
 
-- Connect `feguess.com` to the selected static host and enforce HTTPS/non-`www` redirects.
-- Verify the production URLs, robots.txt, sitemap.xml, share image, and JSON-LD after deployment.
-- Submit the sitemap to Google Search Console and use real query data before expanding into answer or translated pages.
+- Use real Search Console query data before expanding into answer or translated pages.
 - Expand and independently review the character roster before marketing the game as comprehensive.
 
 ## Audit and remediation log
@@ -75,3 +73,11 @@
 - Logic: daily answer selection switched from `utcDay() % roster` (a fixed 31-day rotation in file order) to a hash of the UTC day with a repeat guard.
 - Page map addition: `/characters/` targets informational queries about the game's data and rules; trust pages are intentionally kept out of the index.
 - Release preparation added `public/ads.txt` from the owner-provided reference and replaced the contact placeholder with the public GitHub Issues tracker. Production deploy, AdSense account-side connection, CMP configuration before the first ad, and production path-isolation checks remain release-stage work.
+
+### 2026-08-01 — Production launch
+
+- Published `main` to the Cloudflare Pages project `feguess` using native Git integration with `public/` as the output directory.
+- Connected `feguess.com` and `www.feguess.com`; both custom domains are active with SSL. A Cloudflare redirect rule sends `www` to the HTTPS apex while preserving path and query.
+- Added a custom 404 document so repository-only and missing paths return 404 instead of the static fallback response.
+- Verified all sitemap URLs, public trust pages, assets, `robots.txt`, and the exact owner-provided `ads.txt` on production. Completed a real daily-game submission in a browser.
+- Added and DNS-verified the Search Console domain property `sc-domain:feguess.com`. Submitted `https://feguess.com/sitemap.xml`; Search Console reported `Success` with 3 discovered pages.
