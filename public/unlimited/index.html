@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FE Guess Unlimited — Fire Emblem Wordle Unlimited</title>
+    <meta
+      name="description"
+      content="Play FE Guess Unlimited for back-to-back Fire Emblem character puzzles. Compare game, weapon, class, movement, hair, and tier clues with no daily limit."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://feguess.com/unlimited/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/assets/fe-guess-heroes.webp"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FE Guess" />
+    <meta property="og:title" content="FE Guess Unlimited — No Daily Limit" />
+    <meta
+      property="og:description"
+      content="Play back-to-back Fire Emblem character puzzles with no daily limit."
+    />
+    <meta property="og:url" content="https://feguess.com/unlimited/" />
+    <meta property="og:image" content="https://feguess.com/assets/fe-guess-heroes.webp" />
+    <meta property="og:image:alt" content="An original ensemble of fantasy tactical heroes" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FE Guess Unlimited — No Daily Limit" />
+    <meta
+      name="twitter:description"
+      content="Play free Fire Emblem character puzzles with no daily limit."
+    />
+    <meta name="twitter:image" content="https://feguess.com/assets/fe-guess-heroes.webp" />
+    <meta name="twitter:image:alt" content="An original ensemble of fantasy tactical heroes" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://feguess.com/unlimited/#game",
+            "url": "https://feguess.com/unlimited/",
+            "name": "FE Guess Unlimited",
+            "description": "A free Fire Emblem character guessing game with back-to-back rounds and attribute clues.",
+            "applicationCategory": "GameApplication",
+            "browserRequirements": "Requires JavaScript",
+            "operatingSystem": "Any",
+            "inLanguage": "en",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "FE Guess",
+                "item": "https://feguess.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Unlimited Mode",
+                "item": "https://feguess.com/unlimited/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body data-mode="infinite">
+    <a class="skip-link" href="#main-content">Skip to game</a>
+    <div class="page-background" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="FE Guess home">
+        <span class="brand-kicker">FE</span>
+        <span class="brand-name">GUESS</span>
+      </a>
+      <nav class="primary-nav" aria-label="Game modes">
+        <a class="nav-card" href="/">
+          <span>Today's</span>
+          <strong>Character</strong>
+          <span class="nav-mark" aria-hidden="true">♟</span>
+        </a>
+        <a class="nav-card active" href="/unlimited/" aria-current="page">
+          <span>Unlimited</span>
+          <strong>Mode</strong>
+          <span class="nav-mark infinity" aria-hidden="true">∞</span>
+        </a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="Turn sound off">♪</button>
+        <button class="icon-button" id="help-open" type="button" aria-label="How to play">?</button>
+        <a class="join-button" href="#how-to-play">How to play</a>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="game-hero" aria-labelledby="game-title">
+        <div class="game-heading">
+          <p class="eyebrow">No daily limit</p>
+          <h1 id="game-title">FE Guess Unlimited</h1>
+          <p>Play free and guess a new Fire Emblem character every round.</p>
+        </div>
+
+        <div class="attempt-meter" aria-live="polite">
+          <strong id="attempt-count">8</strong>
+          <div class="attempt-pips" id="attempt-pips" aria-label="8 attempts remaining"></div>
+        </div>
+
+        <form class="guess-form" id="guess-form" autocomplete="off">
+          <label class="sr-only" for="character-input">Search for a character</label>
+          <div class="search-wrap">
+            <input
+              id="character-input"
+              type="search"
+              placeholder="Guess a character..."
+              aria-autocomplete="list"
+              aria-controls="suggestions"
+              aria-expanded="false"
+              required
+            />
+            <button type="submit">Guess</button>
+            <div class="suggestions" id="suggestions" role="listbox" hidden></div>
+          </div>
+          <p class="form-message" id="form-message" role="status"></p>
+        </form>
+
+        <section class="guess-board" id="guess-board" aria-label="Your guesses" hidden>
+          <div class="board-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Character</th>
+                  <th>Game</th>
+                  <th>Gender</th>
+                  <th>Weapon</th>
+                  <th>Class</th>
+                  <th>Movement</th>
+                  <th>Hair</th>
+                  <th>Tier</th>
+                </tr>
+              </thead>
+              <tbody id="guess-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="clue-card" aria-labelledby="clue-title">
+          <h2 class="sr-only" id="clue-title">How clue feedback works</h2>
+          <div class="clue-grid">
+            <div class="clue"><span class="clue-swatch exact">✓</span><p><strong>Correct match</strong><span>Exact attribute</span></p></div>
+            <div class="clue"><span class="clue-swatch partial">~</span><p><strong>Partial match</strong><span>Some overlap</span></p></div>
+            <div class="clue"><span class="clue-swatch wrong">×</span><p><strong>Incorrect match</strong><span>Try another clue</span></p></div>
+          </div>
+          <div class="release-order">
+            <h2>Game release order</h2>
+            <ol>
+              <li>Shadow Dragon</li><li>Echoes</li><li>New Mystery</li><li>Genealogy</li>
+              <li>Thracia 776</li><li>Binding Blade</li><li>Blazing Blade</li><li>Sacred Stones</li>
+              <li>Path of Radiance</li><li>Radiant Dawn</li><li>Awakening</li><li>Fates</li>
+              <li>Three Houses</li><li>Engage</li>
+            </ol>
+          </div>
+        </section>
+      </section>
+
+      <section class="content-panel" id="how-to-play">
+        <p class="eyebrow">Endless character quiz</p>
+        <h2>Play Fire Emblem Wordle unlimited</h2>
+        <p>
+          FE Guess Unlimited uses the same eight-guess clue system as the daily puzzle. After each
+          result, start another round with a new random answer. Use the release-order direction and
+          overlapping weapon clues to narrow the roster quickly. The current version draws from a
+          curated roster of 31 characters spanning Shadow Dragon through Engage, so answers can
+          repeat between rounds. Gold class matches follow the same group rules as the daily game;
+          every clue field is defined on the <a href="/characters/">characters page</a>.
+        </p>
+        <div class="steps">
+          <article><span>01</span><h3>Start anywhere</h3><p>Pick a familiar character to reveal a broad set of clues.</p></article>
+          <article><span>02</span><h3>Follow the era</h3><p>Earlier and Later point toward the answer's debut game.</p></article>
+          <article><span>03</span><h3>Go again</h3><p>Finish a round, select Start another round, and generate a new hidden character.</p></article>
+        </div>
+        <a class="primary-cta" href="/">Try today's FE Guess <span>→</span></a>
+      </section>
+    </main>
+
+    <footer>
+      <a class="footer-brand" href="/">FE GUESS</a>
+      <p>An unofficial fan-made character puzzle. Not affiliated with or endorsed by Nintendo or Intelligent Systems.</p>
+      <nav aria-label="Footer">
+        <a href="/">Daily puzzle</a>
+        <a href="/unlimited/">Unlimited mode</a>
+        <a href="/characters/">Characters</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </footer>
+
+    <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+      <button class="dialog-close" id="help-close" type="button" aria-label="Close how to play">×</button>
+      <p class="eyebrow">Rules</p>
+      <h2 id="help-title">How to Play</h2>
+      <ol>
+        <li>Guess the hidden character in eight attempts.</li>
+        <li>Use the attribute colors to narrow down the answer.</li>
+        <li>Finish a round to unlock a fresh random character.</li>
+      </ol>
+      <div class="dialog-key">
+        <span class="exact">Green</span> exact
+        <span class="partial">Gold</span> partial
+        <span class="wrong">Red</span> no match
+      </div>
+      <button class="primary-cta" id="help-got-it" type="button">Got it</button>
+    </dialog>
+  </body>
+</html>

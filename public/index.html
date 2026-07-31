@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FE Guess — Daily Fire Emblem Character Guessing Game</title>
+    <meta
+      name="description"
+      content="Play FE Guess, a free daily Fire Emblem character guessing game. Compare game, weapon, class, movement, hair color, and tier clues in eight tries."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://feguess.com/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/assets/fe-guess-heroes.webp"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FE Guess" />
+    <meta property="og:title" content="FE Guess — Daily Fire Emblem Character Game" />
+    <meta
+      property="og:description"
+      content="Identify today's Fire Emblem character in eight guesses using game, weapon, class, movement, hair, and tier clues."
+    />
+    <meta property="og:url" content="https://feguess.com/" />
+    <meta property="og:image" content="https://feguess.com/assets/fe-guess-heroes.webp" />
+    <meta property="og:image:alt" content="An original ensemble of fantasy tactical heroes" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FE Guess — Daily Fire Emblem Character Game" />
+    <meta
+      name="twitter:description"
+      content="Identify today's Fire Emblem character in eight guesses."
+    />
+    <meta name="twitter:image" content="https://feguess.com/assets/fe-guess-heroes.webp" />
+    <meta name="twitter:image:alt" content="An original ensemble of fantasy tactical heroes" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://feguess.com/#website",
+            "url": "https://feguess.com/",
+            "name": "FE Guess",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://feguess.com/#game",
+            "url": "https://feguess.com/",
+            "name": "FE Guess",
+            "description": "A free daily Fire Emblem character guessing game with attribute clues.",
+            "applicationCategory": "GameApplication",
+            "browserRequirements": "Requires JavaScript",
+            "operatingSystem": "Any",
+            "inLanguage": "en",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://feguess.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is FE Guess?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "FE Guess is a daily character puzzle. You have eight attempts to identify the hidden Fire Emblem character from attribute feedback."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do the clue colors work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Green is an exact match, gold is a partial or related match, and red means the attribute does not match."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I play more than once a day?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The daily puzzle changes once per day, while Unlimited Mode starts a new random character after every round."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "When does the daily puzzle reset?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "At midnight UTC. Your guesses for the current day are saved in your browser, so you can leave and come back before the reset."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body data-mode="daily">
+    <a class="skip-link" href="#main-content">Skip to game</a>
+    <div class="page-background" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="FE Guess home">
+        <span class="brand-kicker">FE</span>
+        <span class="brand-name">GUESS</span>
+      </a>
+      <nav class="primary-nav" aria-label="Game modes">
+        <a class="nav-card active" href="/" aria-current="page">
+          <span>Today's</span>
+          <strong>Character</strong>
+          <span class="nav-mark" aria-hidden="true">♟</span>
+        </a>
+        <a class="nav-card" href="/unlimited/">
+          <span>Unlimited</span>
+          <strong>Mode</strong>
+          <span class="nav-mark infinity" aria-hidden="true">∞</span>
+        </a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="Turn sound off">♪</button>
+        <button class="icon-button" id="help-open" type="button" aria-label="How to play">?</button>
+        <a class="join-button" href="#how-to-play">How to play</a>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="game-hero" aria-labelledby="game-title">
+        <div class="game-heading">
+          <p class="eyebrow">The daily tactical puzzle</p>
+          <h1 id="game-title">Today's FE Guess Character</h1>
+          <p>Guess today's Fire Emblem character in eight attempts. Free to play in your browser.</p>
+        </div>
+
+        <div class="attempt-meter" aria-live="polite">
+          <strong id="attempt-count">8</strong>
+          <div class="attempt-pips" id="attempt-pips" aria-label="8 attempts remaining"></div>
+        </div>
+
+        <form class="guess-form" id="guess-form" autocomplete="off">
+          <label class="sr-only" for="character-input">Search for a character</label>
+          <div class="search-wrap">
+            <input
+              id="character-input"
+              type="search"
+              placeholder="Guess a character..."
+              aria-autocomplete="list"
+              aria-controls="suggestions"
+              aria-expanded="false"
+              required
+            />
+            <button type="submit">Guess</button>
+            <div class="suggestions" id="suggestions" role="listbox" hidden></div>
+          </div>
+          <p class="form-message" id="form-message" role="status"></p>
+        </form>
+
+        <section class="guess-board" id="guess-board" aria-label="Your guesses" hidden>
+          <div class="board-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Character</th>
+                  <th>Game</th>
+                  <th>Gender</th>
+                  <th>Weapon</th>
+                  <th>Class</th>
+                  <th>Movement</th>
+                  <th>Hair</th>
+                  <th>Tier</th>
+                </tr>
+              </thead>
+              <tbody id="guess-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="clue-card" aria-labelledby="clue-title">
+          <h2 class="sr-only" id="clue-title">How clue feedback works</h2>
+          <div class="clue-grid">
+            <div class="clue">
+              <span class="clue-swatch exact">✓</span>
+              <p><strong>Correct match</strong><span>Exact attribute</span></p>
+            </div>
+            <div class="clue">
+              <span class="clue-swatch partial">~</span>
+              <p><strong>Partial match</strong><span>Some overlap</span></p>
+            </div>
+            <div class="clue">
+              <span class="clue-swatch wrong">×</span>
+              <p><strong>Incorrect match</strong><span>Try another clue</span></p>
+            </div>
+          </div>
+          <div class="release-order">
+            <h2>Game release order</h2>
+            <ol>
+              <li>Shadow Dragon</li>
+              <li>Echoes</li>
+              <li>New Mystery</li>
+              <li>Genealogy</li>
+              <li>Thracia 776</li>
+              <li>Binding Blade</li>
+              <li>Blazing Blade</li>
+              <li>Sacred Stones</li>
+              <li>Path of Radiance</li>
+              <li>Radiant Dawn</li>
+              <li>Awakening</li>
+              <li>Fates</li>
+              <li>Three Houses</li>
+              <li>Engage</li>
+            </ol>
+          </div>
+        </section>
+      </section>
+
+      <section class="content-panel" id="how-to-play">
+        <p class="eyebrow">A Fire Emblem Wordle-style game</p>
+        <h2>How to play FE Guess</h2>
+        <p>
+          Start typing a name and pick a character from the list. Each guess adds a row that
+          compares seven attributes with the hidden answer: debut game, gender, weapon, class,
+          movement, hair color, and tier. Green means the attribute matches exactly. Gold means
+          the values overlap without being identical, such as a character who shares one of the
+          answer's weapon types or whose class belongs to the same broad group. Red means no
+          match. In the game column, "Earlier" and "Later" point along the release order shown
+          under the board. The puzzle resets at midnight UTC. Every field, both class groups,
+          and all 31 characters are documented on the
+          <a href="/characters/">characters page</a>.
+        </p>
+        <div class="steps">
+          <article><span>01</span><h3>Choose a hero</h3><p>Search the local roster and make your first guess.</p></article>
+          <article><span>02</span><h3>Read the clues</h3><p>Compare game, weapon, class, movement, hair, and tier.</p></article>
+          <article><span>03</span><h3>Find the answer</h3><p>Solve the daily puzzle in eight attempts, or keep playing unlimited.</p></article>
+        </div>
+        <a class="primary-cta" href="/unlimited/">Play FE Guess Unlimited <span>→</span></a>
+      </section>
+
+      <section class="content-panel faq" aria-labelledby="faq-title">
+        <p class="eyebrow">Quick answers</p>
+        <h2 id="faq-title">FE Guess FAQ</h2>
+        <details>
+          <summary>What is FE Guess?</summary>
+          <p>FE Guess is a daily character puzzle. You have eight attempts to identify the hidden Fire Emblem character from attribute feedback.</p>
+        </details>
+        <details>
+          <summary>How do the clue colors work?</summary>
+          <p>Green is an exact match, gold is a partial or related match, and red means the attribute does not match.</p>
+        </details>
+        <details>
+          <summary>Can I play more than once a day?</summary>
+          <p>Yes. The daily puzzle changes once per day, while <a href="/unlimited/">Unlimited Mode</a> starts a new random character after every round.</p>
+        </details>
+        <details>
+          <summary>When does the daily puzzle reset?</summary>
+          <p>At midnight UTC. Your guesses for the current day are saved in your browser, so you can leave and come back before the reset.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <a class="footer-brand" href="/">FE GUESS</a>
+      <p>An unofficial fan-made character puzzle. Not affiliated with or endorsed by Nintendo or Intelligent Systems.</p>
+      <nav aria-label="Footer">
+        <a href="/">Daily puzzle</a>
+        <a href="/unlimited/">Unlimited mode</a>
+        <a href="/characters/">Characters</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </footer>
+
+    <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+      <button class="dialog-close" id="help-close" type="button" aria-label="Close how to play">×</button>
+      <p class="eyebrow">Rules</p>
+      <h2 id="help-title">How to Play</h2>
+      <ol>
+        <li>Guess the character of the day. A new answer appears at midnight UTC.</li>
+        <li>Use the attribute colors to narrow down the answer.</li>
+        <li>Earlier and Later on the game clue point along the release order.</li>
+      </ol>
+      <div class="dialog-key">
+        <span class="exact">Green</span> exact
+        <span class="partial">Gold</span> partial
+        <span class="wrong">Red</span> no match
+      </div>
+      <button class="primary-cta" id="help-got-it" type="button">Got it</button>
+    </dialog>
+  </body>
+</html>
